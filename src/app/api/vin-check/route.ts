@@ -250,7 +250,10 @@ export async function POST(request: Request) {
 
   const nhtsa = await moiTxoveNhtsaDekodireba(checked.vin);
   let decoded = nhtsa.decoded;
-  const carsXeApiKey = process.env.CARSXE_API_KEY?.trim();
+  // CarsXE's current account is a Sandbox plan. Keep public lookups opt-in until
+  // the provider confirms public-display permission and an appropriate allowance.
+  const carsXePublicLookupEnabled = process.env.CARSXE_PUBLIC_LOOKUP_ENABLED === "true";
+  const carsXeApiKey = carsXePublicLookupEnabled ? process.env.CARSXE_API_KEY?.trim() : undefined;
   const internationalProviderConfigured = Boolean(carsXeApiKey);
   let internationalLookupStatus: "not-configured" | "not-needed" | "matched" | "no-data" | "invalid-response" | "provider-error" =
     carsXeApiKey ? "not-needed" : "not-configured";

@@ -90,7 +90,8 @@ Open http://localhost:3000.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Alternative Supabase public key |
 | `SUPABASE_SECRET_KEY` | Private key for server-side rate limiting |
 | `SUPABASE_SERVICE_ROLE_KEY` | Legacy alternative for server-side rate limiting |
-| `CARSXE_API_KEY` | Optional international VIN lookup |
+| `CARSXE_API_KEY` | Private key for optional international VIN lookup |
+| `CARSXE_PUBLIC_LOOKUP_ENABLED` | Set to `true` only after CarsXE confirms public-display permission and an appropriate request allowance; defaults to disabled |
 | `CARDOG_API_KEY` | Optional Japanese chassis lookup |
 | `API_AUCTIONS_TOKEN` | Optional auction-history lookup |
 
